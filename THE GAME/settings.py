@@ -1,9 +1,10 @@
 import pygame, sys, random ,math
 pygame.init()
-#colour
+ionfo = pygame.display.Info()
+
 background_colour = (143,143,143)
-screen_width = 1950
-screen_height = 1050
+screen_width = ionfo.current_w
+screen_height = ionfo.current_h
 BLACK = (0,0,0)
 WHITE = (255,255,255)
 TEXTCOLOUR = (171,55,87)
