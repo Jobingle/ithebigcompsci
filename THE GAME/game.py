@@ -77,10 +77,10 @@ class Player(pygame.sprite.Sprite):
     def loop(self, fps):
         self.Lmove = (self.rect.x,self.rect.y)
         self.move(self.xspeed,self.yspeed)     
-#argyblargybarggg important map stuff
+#argyblargybarggg important map stuff kid of not really
 mapx = 1950
 mapy = 1050
-#ergyblergyblerggg new class 
+#ergyblergyblerggg new class setup and creation of map/setup
 class Gameygamerson:
     def __init__(self):
         self.screen = pygame.display.set_mode((1950,1050))
@@ -115,6 +115,8 @@ class Gameygamerson:
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,0],
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0],
             [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]
+        #enemy and player setup
+        #seth the spy
         self.player = Player(500,20,TILESIZE,TILESIZE)
         #Danly Daniel
         self.enemyX = enemyX(52, 600 , TILESIZE,TILESIZE, self.matrix, "U", self.player)
@@ -131,6 +133,7 @@ class Gameygamerson:
         self.all_sprites.add(self.enemyX4)
         #39
         #20
+        #map generation of objcts/ posters
     def mapGen(self): 
         for row in range(len(self.matrix)):
             for i in range(len(self.matrix[row])):
@@ -286,7 +289,7 @@ class Gameygamerson:
                 newgame = Gameygamerson2()
                 newgame.run()
                 self.runninging = False
-
+#update the display
             self.all_sprites.update()
             self.all_sprites.draw(self.screen)
             pygame.display.update()
