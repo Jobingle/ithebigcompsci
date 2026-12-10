@@ -14,7 +14,7 @@ class theD_O_R_E(pygame.sprite.Sprite):
 
 class winscr:
     def __init__(self):
-        self.screen = pygame.display.set_mode((1950,1050))
+        self.screen = pygame.display.set_mode((screen_width, screen_height), pygame.FULLSCREEN)
         pygame.display.set_caption('you win')
         self.running = True
     def play(self):

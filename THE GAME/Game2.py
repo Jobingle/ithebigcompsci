@@ -8,7 +8,7 @@ import math
 from pathfinding.core.grid import Grid
 from pathfinding.finder.a_star import AStarFinder
 from game import *
-
+from Game3 import *
 class Player(pygame.sprite.Sprite):
     def __init__(self, x, y,width ,height):
         super().__init__()
@@ -189,16 +189,6 @@ class Gameygamerson2:
                     self.sneaky = False
         if self.sneaky == False:
             enemyX.movetoplayer(self.player, enemyX)
-#    def Emove2( self, enemyX2):
-#        v_w = 20
-#        v_h = 1950
-#        vision_x = enemyX2.rect.centerx - (v_w // 2)
-#        vision_y = enemyX2.rect.bottom 
-#        vision_rect = pygame.Rect(vision_x, vision_y, v_w, v_h)
-#        if vision_rect.colliderect(self.player.rect):
-#            self.sneaky = False
-#        if self.sneaky == False:
-#            self.enemyX2.movetoplayer(self.player, enemyX2)
 #another one
     def Emovebutfrthistime_left(self, enemyX):
         if self.player.rect.y // TILESIZE == enemyX.rect.y // TILESIZE:
@@ -286,8 +276,8 @@ class Gameygamerson2:
                 self.runninging = False
 #door collision player
             if self.player.rect.colliderect(self.door.rect):
-                newgame = winscr()
-                newgame.play()
+                newgame = Gameygamerson3()
+                newgame.run()
                 self.runninging = False
 
             self.all_sprites.update()

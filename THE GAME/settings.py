@@ -25,7 +25,7 @@ bootupL = pygame.image.load('images/loseese.png')
 bootupw = pygame.image.load('images/W.png')
 bootupimage = pygame.transform.scale(bootup, (screen_width, screen_height))
 looseimage = pygame.transform.scale(bootupL, (screen_width, screen_height))
-winimage = pygame.transform.scale(bootupw, (screen_width, screen_height))#
+winimage = pygame.transform.scale(bootupw, (screen_width, screen_height))
 floor = pygame.image.load('images/THE POWER OFF FRIENDSHIP!!!.png')
 #THE MAP!!!
 TILESIZE = 50

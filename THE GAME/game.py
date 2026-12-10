@@ -25,6 +25,7 @@ class Player(pygame.sprite.Sprite):
         self.animation_framesPL = [pygame.transform.scale(pygame.image.load("images/playerWL1.png").convert_alpha(), new_size),pygame.transform.scale(pygame.image.load("images/playerWL2.png").convert_alpha(), new_size)]
         self.animation_framesPR = [pygame.transform.scale(pygame.image.load("images/playerWR1.png").convert_alpha(), new_size),pygame.transform.scale(pygame.image.load("images/playerWR2.png").convert_alpha(), new_size)]
         self.animation_framesPS = [pygame.transform.scale(pygame.image.load("images/playerstand.png").convert_alpha(), new_size)]
+        self.animation_framesPiney = [pygame.transform.scale(pygame.image.load("images/piney.png").convert_alpha(), new_size),pygame.transform.scale(pygame.image.load("images/piney.png").convert_alpha(), new_size)]
         self.image = self.animation_framesPS[0]
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
@@ -35,7 +36,10 @@ class Player(pygame.sprite.Sprite):
             if self.animation_count >= len(self.animation_framesPL):
                 self.animation_count = 0
             self.image = self.animation_framesPL[int(self.animation_count)]   
-
+        elif self.direction == "q":
+            if self.animation_count >= len(self.animation_framesPL):
+                self.animation_count = 0
+            self.image = self.animation_framesPiney[int(self.animation_count)]
         elif self.direction == "R":
             if self.animation_count >= len(self.animation_framesPR):
                 self.animation_count = 0
@@ -227,6 +231,10 @@ class Gameygamerson:
                     self.sneaky = False
         if self.sneaky == False:
             enemyX.movetoplayer(self.player, enemyX)
+#boo!
+    def sneakyreset(self,new_size,):
+        self.sneaky = True
+        self.player.direction = "q"
 
 #drawninininginigng on the screen
 
@@ -243,6 +251,9 @@ class Gameygamerson:
 
             self.pmove(self.player)
             self.player.loop(FPS)
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_c]:
+                self.sneakyreset((TILESIZE, TILESIZE))
 #move enemy pleases and thank yous
             self.Emovebutfrthistime(self.enemyX)
             self.enemyX.loop(FPS)
@@ -290,6 +301,7 @@ class Gameygamerson:
                 newgame.run()
                 self.runninging = False
 #update the display
+
             self.all_sprites.update()
             self.all_sprites.draw(self.screen)
             pygame.display.update()

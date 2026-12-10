@@ -4,7 +4,7 @@ from game import *
 
 class looser:
     def __init__(self):
-        self.screen = pygame.display.set_mode((1950,1050))
+        self.screen = pygame.display.set_mode((screen_width, screen_height), pygame.FULLSCREEN)
         pygame.display.set_caption('loser')
         # Variable to keep game loop running
         self.running = True
