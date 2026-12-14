@@ -98,11 +98,10 @@ class enemyY(pygame.sprite.Sprite):
             self.animation_count = 0
         self.anmove = True
 
-    def movetoplayer(self, player, enemyY):
+    def movetoplayer(self):
         mapX = self.grid_width
         mapY = self.grid_height
-        matrix = self.matrix
-        grid = Grid(matrix=matrix)
+        grid = Grid(matrix=self.matrix)
         start_x = self.rect.x // TILESIZE
         start_y = self.rect.y // TILESIZE
         end_x = self.player.rect.x // TILESIZE
@@ -132,7 +131,6 @@ class enemyY(pygame.sprite.Sprite):
                 self.moveD(self.speed)
             elif (nx, ny) == (start_x, start_y - 1):
                 self.moveU(self.speed)
-            self.move(self.xspeed, self.yspeed)
 
     def loop(self, fps):
         self.Lmove = (self.rect.x,self.rect.y)

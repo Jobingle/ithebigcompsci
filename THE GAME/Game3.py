@@ -28,6 +28,7 @@ class Player(pygame.sprite.Sprite):
         self.image = self.animation_framesPS[0]
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
+        self.health = 1000
 #animation
     def animate(self):
         self.animation_count += self.animation_speed       
@@ -92,6 +93,7 @@ class Gameygamerson3:
         self.grid_width = 1950 // TILESIZE
         self.grid_height = 1050 // TILESIZE
         self.sneaky = True
+        
         self.matrix = [
                 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
                 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -116,6 +118,7 @@ class Gameygamerson3:
                 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] ]
         #seth the spy
         self.player = Player(500,20,TILESIZE,TILESIZE)
+        self.playerhealth = self.player.health
         #the J KESTER
         self.enemyY = enemyY(1650, 250 , TILESIZE*2,TILESIZE, self.matrix, "U", self.player)
         self.all_sprites.add(self.player)
@@ -154,6 +157,7 @@ class Gameygamerson3:
         player.rect.clamp_ip(screen_rect)
 #Enemy moves !!!!
     def Emovebutfrthistime(self, enemyY):
+         self.sneaky = True
          if self.player.rect.x// TILESIZE == enemyY.rect.x//TILESIZE:
              startetY = enemyY.rect.y // TILESIZE
              endetY = self.player.rect.y // TILESIZE
@@ -164,9 +168,10 @@ class Gameygamerson3:
              if not wall_that_is_in_between_them_dundundunnnnnnnn:
                  self.sneaky = False
          if self.sneaky == False:  
-             enemyY.movetoplayer(self.player, enemyY)   
+             enemyY.movetoplayer()   
  #another one
     def Emovebutfrthistime_down(self, enemyY):
+         self.sneaky = True
          if self.player.rect.x // TILESIZE == enemyY.rect.x // TILESIZE:
              startetY = enemyY.rect.y // TILESIZE
              endetY = self.player.rect.y // TILESIZE
@@ -178,9 +183,10 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer(self.player, enemyY)
+             enemyY.movetoplayer()
  #another one
     def Emovebutfrthistime_left(self, enemyY):
+         self.sneaky = True
          if self.player.rect.y // TILESIZE == enemyY.rect.y // TILESIZE:
              startetX = enemyY.rect.x // TILESIZE
              endetX = self.player.rect.x // TILESIZE
@@ -192,9 +198,10 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer(self.player, enemyY)
+             enemyY.movetoplayer()
  #another one
     def Emovebutfrthistime_right(self, enemyY):
+         self.sneaky = True
          if self.player.rect.y // TILESIZE == enemyY.rect.y // TILESIZE:
              startetX = enemyY.rect.x // TILESIZE
              endetX = self.player.rect.x // TILESIZE
@@ -206,7 +213,7 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer(self.player, enemyY)
+             enemyY.movetoplayer()
  
 #drawninininginigng on the screen
 
@@ -246,6 +253,9 @@ class Gameygamerson3:
 #enemy collision player        
 
             if self.player.rect.colliderect(self.enemyY.rect):
+                self.playerhealth -= 1
+            
+            if self.playerhealth <= 0:
                 newgame = looser()
                 newgame.play()
                 self.runninging = False

@@ -1,6 +1,7 @@
 import pygame
 from settings import *
 from game import *
+from Game3 import *
 
 class Startscr:
     def __init__(self):
@@ -21,7 +22,7 @@ class Startscr:
                     self.running = False
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_KP_ENTER:
-                        newgame = Gameygamerson()
+                        newgame = Gameygamerson3()
                         newgame.run()
                         self.running = False
             # display image as start screen
