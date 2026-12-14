@@ -83,7 +83,7 @@ mapx = 1950
 mapy = 1050
 class Gameygamerson3:
     def __init__(self):
-        self.screen = pygame.display.set_mode((1950,1050))
+        self.screen = pygame.display.set_mode((screen_width, screen_height), pygame.FULLSCREEN)
         pygame.display.set_caption('Seth the Spy')
         self.runninging = True
         self.door = theD_O_R_E(1850, 20 , TILESIZE,TILESIZE)
@@ -251,7 +251,10 @@ class Gameygamerson3:
                     elif self.player.direction == "D":
                         self.player.rect.bottom = wall.rect.top
 #enemy collision player        
-
+            self.enemyY.shootcheck()
+            shot = self.enemyY.shoot()
+            if shot:
+                self.all_sprites.add(shot)
             if self.player.rect.colliderect(self.enemyY.rect):
                 self.playerhealth -= 1
             

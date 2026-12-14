@@ -3,6 +3,7 @@ from settings import *
 from pathfinding.core.grid import Grid
 from pathfinding.finder.a_star import AStarFinder
 from game import *
+from projectile import *
 
 class enemyY(pygame.sprite.Sprite):
     def __init__(self, x, y,width ,height,matrix,face, player):
@@ -33,6 +34,7 @@ class enemyY(pygame.sprite.Sprite):
         self.image = self.animation_framesES[0]
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
+        self.shoots = False
         
     def animate(self):
         self.animation_count += self.animation_speed
@@ -71,28 +73,28 @@ class enemyY(pygame.sprite.Sprite):
         self.rect.y += dy
 
     def moveXL(self):
-        self.xspeed = -0.2
+        self.xspeed = -1
         if self.direction != "L":
             self.direction = "L"
             self.animation_count = 0
         self.anmove = True
 
     def moveXR(self):
-        self.xspeed = 0.2
+        self.xspeed = 1
         if self.direction != "R":
             self.direction = "R"
             self.animation_count = 0
         self.anmove = True
         
     def moveU(self):
-        self.yspeed = -0.2
+        self.yspeed = -1
         if self.direction != "U":
             self.direction = "U"
             self.animation_count = 0
         self.anmove = True
 
     def moveD(self):
-        self.yspeed = 0.2
+        self.yspeed = 1
         if self.direction != "D":
             self.direction = "D"
             self.animation_count = 0
@@ -104,8 +106,8 @@ class enemyY(pygame.sprite.Sprite):
         grid = Grid(matrix=self.matrix)
         start_x = self.rect.x // TILESIZE
         start_y = self.rect.y // TILESIZE
-        end_x = self.player.rect.x // TILESIZE
-        end_y = self.player.rect.y // TILESIZE
+        end_x = (self.player.rect.x // TILESIZE)-TILESIZE
+        end_y = (self.player.rect.y // TILESIZE)
         start_x =max(0, min(start_x, mapX - 1))
         start_y = max(0, min(start_y, mapY - 1))
         end_x = max(0, min(end_x, mapX - 1))
@@ -124,13 +126,37 @@ class enemyY(pygame.sprite.Sprite):
             else:
                 nx, ny = next_node[0], next_node[1]
             if (nx, ny) == (start_x + 1, start_y):
-                self.moveXR(self.speed)
+                self.moveXR()
             elif (nx, ny) == (start_x - 1, start_y):
-                self.moveXL(self.speed)
+                self.moveXL()
             elif (nx, ny) == (start_x, start_y + 1):
-                self.moveD(self.speed)
+                self.moveD()
             elif (nx, ny) == (start_x, start_y - 1):
-                self.moveU(self.speed)
+                self.moveU()
+
+    def shootcheck(self):
+        if self.aggro == True:
+            if self.direction == "L" and self.player.rect.x == -self.rect.x:
+                self.shoots=True
+            elif self.direction == "R" and self.player.rect.x == self.rect.x:
+                self.shoots=True
+            elif self.direction == "U" and self.player.rect.y == self.rect.y:
+                self.shoots=True
+            elif self.direction == "D" and self.player.rect.y == -self.rect.y:
+                self.shoots=True
+    def shoot(self):
+        if self.aggro == True:
+            if self.direction == "L":
+                shot = BUBUBUBullet(self.rect.x, self.rect.y, -5, 0)
+            elif self.direction == "R":
+                shot = BUBUBUBullet(self.rect.x, self.rect.y, 5, 0)
+            elif self.direction == "U":
+                shot = BUBUBUBullet(self.rect.x, self.rect.y, 0, -5)
+            elif self.direction == "D":
+                shot = BUBUBUBullet(self.rect.x, self.rect.y, 0, 5)
+            return shot
+        else:
+            return None
 
     def loop(self, fps):
         self.Lmove = (self.rect.x,self.rect.y)
