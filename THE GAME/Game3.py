@@ -168,7 +168,7 @@ class Gameygamerson3:
              if not wall_that_is_in_between_them_dundundunnnnnnnn:
                  self.sneaky = False
          if self.sneaky == False:  
-             enemyY.movetoplayer()   
+             enemyY.aggrocheck()  
  #another one
     def Emovebutfrthistime_down(self, enemyY):
          self.sneaky = True
@@ -183,7 +183,7 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer()
+             enemyY.aggrocheck()
  #another one
     def Emovebutfrthistime_left(self, enemyY):
          self.sneaky = True
@@ -198,7 +198,7 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer()
+             enemyY.aggrocheck()
  #another one
     def Emovebutfrthistime_right(self, enemyY):
          self.sneaky = True
@@ -213,7 +213,11 @@ class Gameygamerson3:
                  if not wall_that_is_in_between_them_dundundunnnnnnnn:
                      self.sneaky = False
          if self.sneaky == False:
-             enemyY.movetoplayer()
+             enemyY.aggrocheck()
+    
+    def aggrochecks(self,enemyY):
+        if enemyY.aggro == True:
+            enemyY.movetoplayer()
  
 #drawninininginigng on the screen
 
@@ -253,7 +257,7 @@ class Gameygamerson3:
 #enemy collision player        
             self.enemyY.shootcheck()
             shot = self.enemyY.shoot()
-            if shot:
+            if shot != None:
                 self.all_sprites.add(shot)
             if self.player.rect.colliderect(self.enemyY.rect):
                 self.playerhealth -= 1
@@ -263,12 +267,17 @@ class Gameygamerson3:
                 newgame.play()
                 self.runninging = False
 
+            if self.enemyY.shoots:
+                if self.player.rect.colliderect(shot.rect):
+                    self.playerhealth -= 10
+                    shot.kill()
+
 #door collision player
             if self.player.rect.colliderect(self.door.rect):
                 newgame = winscr()
                 newgame.play()
                 self.runninging = False
-
+            self.aggrochecks(self.enemyY)
             self.all_sprites.update()
             self.all_sprites.draw(self.screen)
             pygame.display.update()

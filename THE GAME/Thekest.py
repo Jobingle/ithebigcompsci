@@ -73,32 +73,40 @@ class enemyY(pygame.sprite.Sprite):
         self.rect.y += dy
 
     def moveXL(self):
-        self.xspeed = -1
+        self.xspeed = -0.5
         if self.direction != "L":
             self.direction = "L"
             self.animation_count = 0
         self.anmove = True
 
     def moveXR(self):
-        self.xspeed = 1
+        self.xspeed = 0.5
         if self.direction != "R":
             self.direction = "R"
             self.animation_count = 0
         self.anmove = True
         
     def moveU(self):
-        self.yspeed = -1
+        self.yspeed = -0.5
         if self.direction != "U":
             self.direction = "U"
             self.animation_count = 0
         self.anmove = True
 
     def moveD(self):
-        self.yspeed = 1
+        self.yspeed = 0.5
         if self.direction != "D":
             self.direction = "D"
             self.animation_count = 0
         self.anmove = True
+
+    def stop(self):
+        self.xspeed = 0
+        self.yspeed = 0
+        self.anmove = False
+    
+    def aggrocheck(self):
+        self.aggro = True
 
     def movetoplayer(self):
         mapX = self.grid_width
@@ -133,19 +141,29 @@ class enemyY(pygame.sprite.Sprite):
                 self.moveD()
             elif (nx, ny) == (start_x, start_y - 1):
                 self.moveU()
+        elif len(path) == 1:
+            self.stop()
+    
 
     def shootcheck(self):
         if self.aggro == True:
             if self.direction == "L" and self.player.rect.x == -self.rect.x:
                 self.shoots=True
+                print("LEFT SHOOT")
             elif self.direction == "R" and self.player.rect.x == self.rect.x:
                 self.shoots=True
+                print("RIGHT SHOOT")
             elif self.direction == "U" and self.player.rect.y == self.rect.y:
                 self.shoots=True
+                print("UP SHOOT")
             elif self.direction == "D" and self.player.rect.y == -self.rect.y:
                 self.shoots=True
+                print("DOWN SHOOT")
+            else:
+                self.shoots=False
     def shoot(self):
-        if self.aggro == True:
+        if self.aggro == True and self.shoots == True:
+
             if self.direction == "L":
                 shot = BUBUBUBullet(self.rect.x, self.rect.y, -5, 0)
             elif self.direction == "R":
